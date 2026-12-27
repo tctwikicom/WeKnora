@@ -1,3 +1,7 @@
 {
-  "navigationBarTitleText": "问答"
+  "navigationBarTitleText": "问答",
+  "usingComponents": {
+    "login-sheet": "/components/login-sheet/login-sheet",
+    "privacy-modal": "/components/privacy-modal/privacy-modal"
+  }
 }

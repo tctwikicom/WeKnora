@@ -1,3 +1,8 @@
 {
-  "navigationBarTitleText": "设置"
+  "navigationBarTitleText": "我的",
+  "usingComponents": {
+    "cell-arrow": "/components/cell-arrow/cell-arrow",
+    "login-sheet": "/components/login-sheet/login-sheet",
+    "privacy-modal": "/components/privacy-modal/privacy-modal"
+  }
 }

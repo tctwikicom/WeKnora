@@ -1,0 +1,77 @@
+<view class="setting-page">
+  <!-- 头像：居中展示，右下角相机角标，点击更换 -->
+  <view class="avatar-wrap">
+    <button class="avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+      <image class="avatar" src="{{avatar || '/assets/avatar/default.png'}}" mode="aspectFill" />
+      <view class="avatar-badge">
+        <view class="avatar-badge-icon"></view>
+      </view>
+    </button>
+  </view>
+
+  <!-- 资料卡：昵称 + 脱敏手机号 -->
+  <view class="card profile-card">
+    <view class="row link-row" bindtap="openNicknameEdit">
+      <text class="row-label">{{profileNickname}}</text>
+      <view class="row-value-wrap">
+        <text class="row-value">{{nickname || nicknameUnset}}</text>
+        <cell-arrow />
+      </view>
+    </view>
+    <view class="row" wx:if="{{phone}}">
+      <text class="row-label">{{phoneLabel}}</text>
+      <text class="row-value">{{phone}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <!-- 语言设置：暂时隐藏，保留代码，后续恢复去掉 hidden 即可 -->
+    <view hidden="{{true}}">
+      <view class="row">
+        <text class="row-label">{{settingLanguage}}</text>
+      </view>
+      <radio-group class="lang-group" bindchange="onLanguageChange">
+        <label class="lang-option" wx:for="{{languageLabels}}" wx:key="*this">
+          <radio value="{{index}}" checked="{{languageIndex === index}}" color="#e5484d" />
+          <text class="lang-option-text">{{item}}</text>
+        </label>
+      </radio-group>
+    </view>
+    <view class="row link-row" bindtap="openService">
+      <text class="row-label">{{settingService}}</text>
+      <cell-arrow />
+    </view>
+    <view class="row link-row" bindtap="openPrivacy">
+      <text class="row-label">{{settingPrivacy}}</text>
+      <cell-arrow />
+    </view>
+  </view>
+
+  <view class="card logout-card" wx:if="{{loggedIn}}">
+    <button class="logout-btn" bindtap="onLogout">{{logoutText}}</button>
+  </view>
+
+  <!-- 修改昵称弹框 -->
+  <view wx:if="{{nicknameEditing}}" class="nickname-mask" bindtap="closeNicknameEdit">
+    <view class="nickname-dialog" catchtap="noop">
+      <view class="nickname-dialog-title">{{nicknameEditTitle}}</view>
+      <input
+        class="nickname-dialog-input"
+        type="nickname"
+        value="{{nicknameDraft}}"
+        maxlength="20"
+        focus="{{true}}"
+        placeholder="{{nicknamePlaceholder}}"
+        bindinput="onNicknameDraftInput"
+        bindblur="onNicknameDraftInput"
+        bindnicknamereview="onNicknameDraftReview"
+      />
+      <view class="nickname-dialog-actions">
+        <view class="nickname-dialog-btn nickname-cancel" bindtap="closeNicknameEdit">{{cancelText}}</view>
+        <view class="nickname-dialog-btn nickname-save" bindtap="saveNickname">{{saveText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <privacy-modal id="privacyModal" />
+</view>

@@ -1,25 +1,67 @@
-<view class="page">
-  <view class="card">
-    <view class="title">{{settingsTitle}}</view>
-    <view class="muted">{{settingsSubtitle}}</view>
+<view class="page profile-page">
+  <!-- 资料卡片：未登录显示登录入口，已登录显示头像 + 昵称；点击整行登录或进入设置页 -->
+  <view class="card profile-card" bindtap="onProfileTap">
+    <image class="avatar" src="{{avatar || '/assets/avatar/default.png'}}" mode="aspectFill" />
 
-    <view class="field">
-      <text class="label">{{apiBaseUrlLabel}}</text>
-      <input value="{{baseUrl}}" placeholder="{{apiBaseUrlPlaceholder}}" bindinput="onBaseUrlInput" />
+    <view class="profile-info">
+      <block wx:if="{{loggedIn}}">
+        <view class="profile-name">{{nickname || nicknameUnset}}</view>
+        <view class="profile-sub">{{profileEditHint}}</view>
+      </block>
+      <block wx:else>
+        <view class="profile-name">{{loginEntry}}</view>
+        <view class="profile-sub">{{loginEntrySub}}</view>
+      </block>
     </view>
-
-    <view class="field">
-      <text class="label">{{apiKeyLabel}}</text>
-      <input value="{{apiKey}}" password placeholder="{{apiKeyPlaceholder}}" bindinput="onApiKeyInput" />
+    <view class="profile-arrow-btn">
+      <cell-arrow />
     </view>
-
-    <view class="field">
-      <text class="label">{{languageLabel}}</text>
-      <picker range="{{languageLabels}}" value="{{languageIndex}}" bindchange="onLanguageChange">
-        <view class="picker-value">{{displayLanguageLabel}}</view>
-      </picker>
-    </view>
-
-    <button bindtap="save">{{saveSettingsText}}</button>
   </view>
+
+  <block wx:if="{{loggedIn}}">
+    <!-- Token 用量：展示今日用量（北京时间今日），右侧“更多”进入 Token 账单历史列表 -->
+    <view class="card usage-card" bindtap="openUsageBill">
+      <view class="usage-card-body">
+        <view class="usage-today">
+          <text class="usage-today-label">{{usageToday}}</text>
+          <text class="usage-today-value">{{todayText}}</text>
+        </view>
+      </view>
+      <view class="usage-more">
+        <text class="usage-more-text">{{usageMore}}</text>
+        <cell-arrow color="rgba(255, 255, 255, 0.88)" size="{{12}}" />
+      </view>
+    </view>
+
+    <!-- 累计 Token 用量：区间只作用于这一块；按需求隐藏，不删除 -->
+    <view hidden="{{true}}">
+      <view class="card usage-summary-card">
+        <view class="usage-title">{{usageTotal}}</view>
+        <view class="usage-number usage-number-dark" style="font-size: {{totalFont}}rpx">{{totalText}}</view>
+
+        <view class="range-chips">
+          <view
+            wx:for="{{rangeOptions}}"
+            wx:key="key"
+            class="chip {{currentRange === item.key ? 'chip-active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onRangeTap"
+          >{{item.label}}</view>
+        </view>
+
+        <view wx:if="{{currentRange === 'custom'}}" class="custom-range">
+          <picker mode="date" value="{{customStart}}" bindchange="onCustomStartChange">
+            <view class="date-box">{{customStart || rangeStart}}</view>
+          </picker>
+          <text class="date-sep">~</text>
+          <picker mode="date" value="{{customEnd}}" bindchange="onCustomEndChange">
+            <view class="date-box">{{customEnd || rangeEnd}}</view>
+          </picker>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <login-sheet id="loginSheet" bind:success="onLoggedIn" />
+  <privacy-modal id="privacyModal" />
 </view>

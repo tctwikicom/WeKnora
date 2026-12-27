@@ -1,0 +1,72 @@
+page {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* 整页固定一屏：表头不动，只有中间明细列表滚动 */
+.usage-bill-page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  background: #f3f7f5;
+  overflow: hidden;
+}
+
+.bill-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 24rpx;
+  overflow: hidden;
+}
+
+.bill-scroll {
+  flex: 1;
+  height: 0;
+  min-height: 0;
+}
+
+.bill-head {
+  display: flex;
+  align-items: center;
+  padding: 26rpx 28rpx;
+  font-size: 26rpx;
+  color: #8b8b8b;
+  border-bottom: 1rpx solid #eef1f0;
+}
+
+.bill-row {
+  display: flex;
+  align-items: center;
+  padding: 30rpx 28rpx;
+  font-size: 30rpx;
+  color: #1f2937;
+}
+
+.bill-row + .bill-row {
+  border-top: 1rpx solid #eef1f0;
+}
+
+.bill-col-time {
+  flex: 1;
+  text-align: left;
+}
+
+.bill-col-tokens {
+  flex: 1;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.bill-state {
+  padding: 72rpx 28rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #9ca3af;
+}

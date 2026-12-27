@@ -60,6 +60,10 @@ var noAuthAPI = map[string][]string{
 	// before GET to validate Content-Type / Content-Length when rendering
 	// image previews — both verbs must be allowed for image links to work.
 	"/api/v1/files/presigned": {"GET", "HEAD"},
+	// Mini-program avatar images are loaded by an <image> tag that cannot
+	// attach a BFF token; the FileService resolves the reference under the
+	// storage base dir and rejects path traversal.
+	"/api/v1/wemini/avatar": {"GET"},
 }
 
 // 检查请求是否在无需认证的API列表中

@@ -1,0 +1,12 @@
+# BFF 为纯 Go 静态二进制（CGO_ENABLED=0）。Go 工具链镜像在当前 registry 环境
+# 拉取受限，二进制先在本地/CI 预编译，再 COPY 进镜像：
+#
+#   GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" \
+#     -o docker/bff/bff ./cmd/bff
+#
+# 运行时复用本地已有的 alpine 基础镜像（含 CA 证书，供出站调用微信 HTTPS）。
+FROM redis:7.0-alpine
+
+WORKDIR /app
+COPY docker/bff/bff /app/bff
+ENTRYPOINT ["/app/bff"]

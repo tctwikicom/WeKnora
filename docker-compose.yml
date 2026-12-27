@@ -42,6 +42,9 @@ services:
       args:
         - APK_MIRROR_ARG=${APK_MIRROR_ARG:-}
         - WITH_ANYDOC=${WITH_ANYDOC:-1}
+        - NPM_REGISTRY=${NPM_REGISTRY:-}
+        - RUSTUP_DIST_SERVER=${RUSTUP_DIST_SERVER:-}
+        - GOPROXY_ARG=${GOPROXY_ARG:-}
         # Build metadata shown on the system-info page. start_all.sh injects
         # these from git and the VERSION file; with a plain `docker compose
         # build` leave them unset (version falls back to the VERSION file,
@@ -434,6 +437,35 @@ services:
     restart: unless-stopped
     extra_hosts:
       - "host.docker.internal:host-gateway"
+
+  # BFF 中间服务：小程序经此服务换 openid、签外部用户 Token 并代理 SSE 到 app。
+  # 服务端密钥（空间 API Key / HMAC 密钥 / 微信 AppSecret）只存在本服务环境变量。
+  bff:
+    image: wechatopenai/weknora-bff:${WEKNORA_VERSION:-latest}
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.bff
+    container_name: WeKnora-bff
+    ports:
+      - "${BFF_PORT:-8090}:8090"
+    env_file:
+      - .env
+    environment:
+      - BFF_LISTEN_ADDR=:8090
+      - WEKNORA_BACKEND_URL=http://app:8080
+      # 以下密钥经 env_file(.env) 注入；不在此用 ${...} 插值，避免被系统环境变量覆盖。
+      - BFF_TENANT_ID=${BFF_TENANT_ID:-10000}
+      - BFF_TOKEN_TTL_HOURS=${BFF_TOKEN_TTL_HOURS:-24}
+      - TZ=${TZ:-Asia/Shanghai}
+    depends_on:
+      app:
+        condition: service_healthy
+    networks:
+      - WeKnora-network
+    restart: unless-stopped
+    profiles:
+      - bff
+      - full
 
   # Sandbox 镜像：仅用于 build/pull，非常驻。Docker 沙箱默认关闭，需
   # WEKNORA_SANDBOX_DOCKER_ENABLED=true 并挂载 docker.sock 后，app 才会按会话创建容器。

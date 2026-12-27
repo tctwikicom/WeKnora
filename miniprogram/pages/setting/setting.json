@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "设置",
+  "usingComponents": {
+    "cell-arrow": "/components/cell-arrow/cell-arrow",
+    "privacy-modal": "/components/privacy-modal/privacy-modal"
+  }
+}

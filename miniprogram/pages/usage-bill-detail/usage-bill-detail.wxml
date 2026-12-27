@@ -1,0 +1,22 @@
+<view class="usage-bill-page">
+  <view class="bill-card">
+    <view class="bill-head">
+      <text class="bill-col-time">{{timeLabel}}</text>
+      <text class="bill-col-tokens">{{tokensLabel}}</text>
+    </view>
+
+    <scroll-view class="bill-scroll" scroll-y="{{true}}">
+      <view wx:if="{{loading}}" class="bill-state">…</view>
+      <view wx:elif="{{failed}}" class="bill-state">{{failedText}}</view>
+      <view wx:elif="{{empty}}" class="bill-state">{{emptyText}}</view>
+      <block wx:else>
+        <view class="bill-row" wx:for="{{rows}}" wx:key="key">
+          <text class="bill-col-time">{{item.time}}</text>
+          <text class="bill-col-tokens">{{item.tokensText}}</text>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <privacy-modal id="privacyModal" />
+</view>

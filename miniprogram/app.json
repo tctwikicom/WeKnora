@@ -1,27 +1,36 @@
 {
   "pages": [
-    "pages/index/index",
     "pages/chat/chat",
-    "pages/settings/settings"
+    "pages/settings/settings",
+    "pages/agreement/agreement",
+    "pages/setting/setting",
+    "pages/usage-bill/usage-bill",
+    "pages/usage-bill-detail/usage-bill-detail"
   ],
+  "__usePrivacyCheck__": true,
   "window": {
     "navigationBarTitleText": "WeKnora",
-    "navigationBarBackgroundColor": "#0d3b2a",
+    "navigationBarBackgroundColor": "#2BAD67",
     "navigationBarTextStyle": "white",
     "backgroundColor": "#f3f3f3"
   },
+  "permission": {
+    "scope.camera": {
+      "desc": "用于拍摄提问所需的图片"
+    },
+    "scope.record": {
+      "desc": "用于语音提问"
+    }
+  },
+  "networkTimeout": {
+    "uploadFile": 120000
+  },
   "tabBar": {
     "color": "#8b8b8b",
-    "selectedColor": "#07c05f",
+    "selectedColor": "#2BAD67",
     "backgroundColor": "#ffffff",
     "borderStyle": "white",
     "list": [
-      {
-        "pagePath": "pages/index/index",
-        "text": "知识库",
-        "iconPath": "assets/tab/knowledge.png",
-        "selectedIconPath": "assets/tab/knowledge-active.png"
-      },
       {
         "pagePath": "pages/chat/chat",
         "text": "问答",
@@ -30,9 +39,9 @@
       },
       {
         "pagePath": "pages/settings/settings",
-        "text": "设置",
-        "iconPath": "assets/tab/settings.png",
-        "selectedIconPath": "assets/tab/settings-active.png"
+        "text": "我的",
+        "iconPath": "assets/tab/profile.png",
+        "selectedIconPath": "assets/tab/profile-active.png"
       }
     ]
   }

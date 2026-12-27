@@ -1,0 +1,101 @@
+<view wx:if="{{visible}}" class="sheet-mask {{entered ? 'entered' : ''}}" bindtap="onDeny">
+  <view class="sheet-panel {{entered ? 'entered' : ''}}" catchtap="stopPropagation">
+    <!-- 品牌行 -->
+    <view class="brand-row">
+      <image class="brand-logo" src="/assets/logo/weknora-logo.png" mode="aspectFit" />
+      <text class="brand-name">{{appName}}</text>
+    </view>
+
+    <!-- 一键授权（手机号）模式 -->
+    <block wx:if="{{mode === 'quick' && !askNickname}}">
+      <view class="sheet-title">{{applyPhoneTitle}}</view>
+      <view class="sheet-desc">{{applyPhoneDesc}}</view>
+
+      <button
+        class="phone-btn"
+        open-type="getPhoneNumber"
+        bindgetphonenumber="onQuickLogin"
+      >
+        <view class="phone-number">{{maskedPhone || quickLogin}}</view>
+        <view class="phone-sub">{{bindPhoneLabel}}</view>
+      </button>
+
+      <view class="deny-btn" bindtap="onDeny">{{denyBtn}}</view>
+      <!-- 暂时隐藏“使用其它号码”入口：后端 BFF 暂不支持 SMS 手机号验证码登录；恢复时去掉 wx:if 即可 -->
+      <view wx:if="{{false}}" class="other-link" bindtap="onSwitchSms">{{otherPhone}}</view>
+    </block>
+
+    <!-- 手机号验证码模式（mock） -->
+    <block wx:elif="{{!askNickname}}">
+      <view class="field">
+        <input
+          class="input"
+          type="number"
+          value="{{phone}}"
+          placeholder="{{phonePlaceholder}}"
+          bindinput="onPhoneInput"
+          maxlength="11"
+        />
+      </view>
+      <view class="field code-field">
+        <input
+          class="input"
+          type="number"
+          value="{{code}}"
+          placeholder="{{codePlaceholder}}"
+          bindinput="onCodeInput"
+          maxlength="6"
+        />
+        <view class="code-btn {{countdown > 0 ? 'code-btn-disabled' : ''}}" bindtap="onGetCode">
+          {{countdown > 0 ? countdown + 's' : getCode}}
+        </view>
+      </view>
+      <button class="btn-primary" bindtap="onSmsLogin">{{smsLoginBtn}}</button>
+      <view class="other-link" bindtap="onSwitchQuick">{{backOther}}</view>
+    </block>
+
+    <!-- 首次登录补昵称：先选方式——用微信昵称 / 自己输入 -->
+    <block wx:if="{{askNickname}}">
+      <view class="sheet-title">{{nicknameTitle}}</view>
+      <view class="sheet-desc">{{nicknameDesc}}</view>
+
+      <block wx:if="{{!nicknameMode}}">
+        <button class="btn-primary" bindtap="onUseWechatNickname">{{nicknameUseWechat}}</button>
+        <view class="deny-btn" bindtap="onManualNickname">{{nicknameUseManual}}</view>
+      </block>
+
+      <block wx:else>
+        <view class="field">
+          <input
+            class="input"
+            type="{{nicknameMode === 'wechat' ? 'nickname' : 'text'}}"
+            value="{{nickname}}"
+            maxlength="20"
+            focus="{{nicknameFocus}}"
+            placeholder="{{nicknamePlaceholder}}"
+            bindinput="onNicknameInput"
+            bindblur="onNicknameInput"
+            bindnicknamereview="onNicknameReview"
+          />
+        </view>
+        <button class="btn-primary" bindtap="onNicknameConfirm">{{nicknameConfirm}}</button>
+        <view wx:if="{{nicknameMode === 'wechat'}}" class="other-link" bindtap="onManualNickname">{{nicknameUseManual}}</view>
+        <view wx:if="{{nicknameMode === 'manual'}}" class="other-link" bindtap="onUseWechatNickname">{{nicknameUseWechat}}</view>
+      </block>
+
+      <view class="deny-btn" bindtap="onNicknameSkip">{{nicknameSkip}}</view>
+    </block>
+
+    <!-- 协议勾选 -->
+    <view class="agreement" bindtap="onToggleAgree" wx:if="{{!askNickname}}">
+      <view class="checkbox {{agreed ? 'checked' : ''}}"></view>
+      <view class="agree-text">
+        <text>{{agreePrefix}}</text>
+        <text class="link" catchtap="openService">{{serviceAgreement}}</text>
+        <text> 和 </text>
+        <text class="link" catchtap="openPrivacy">{{privacyPolicy}}</text>
+        <text>{{agreeSuffix}}</text>
+      </view>
+    </view>
+  </view>
+</view>

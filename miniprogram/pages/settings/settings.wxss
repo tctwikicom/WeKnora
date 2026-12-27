@@ -1,3 +1,300 @@
 .card {
-  margin-top: 40rpx;
+  margin-bottom: 24rpx;
+}
+
+/* 今日用量 */
+.usage-card {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  background: #2BAD67;
+  border: none;
+}
+
+.usage-card-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.usage-card-body .card-label {
+  margin-bottom: 12rpx;
+}
+
+.usage-today {
+  display: flex;
+  align-items: baseline;
+  gap: 6rpx;
+  min-width: 0;
+}
+
+.usage-today-label {
+  flex-shrink: 0;
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.3;
+}
+
+.usage-today-value {
+  min-width: 0;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.usage-today {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.usage-more {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 28rpx;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.usage-more-text {
+  line-height: 1;
+}
+
+.card-label {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 12rpx;
+}
+
+.today-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.sub-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.sub-label {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.sub-value {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.sub-value-dark {
+  color: #2BAD67;
+}
+
+
+/* 用量大数字：今日（绿底白字）+ 累计（白底深字） */
+.usage-title {
+  font-size: 26rpx;
+  color: #6b7280;
+  margin-bottom: 12rpx;
+}
+
+.usage-number {
+  font-size: 76rpx;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.usage-number-dark {
+  color: #2BAD67;
+}
+
+.usage-card .usage-number {
+  margin-top: 8rpx;
+}
+
+/* 范围选择 */
+.range-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 28rpx;
+}
+
+.chip {
+  padding: 12rpx 26rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #dcdcdc;
+  background: #ffffff;
+  color: #4b5563;
+  font-size: 26rpx;
+}
+
+.chip-active {
+  background: #2BAD67;
+  border-color: #2BAD67;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.custom-range {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.custom-range picker {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  min-height: 0;
+}
+
+.date-box {
+  min-height: 72rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 22rpx;
+  border: 1rpx solid #dcdcdc;
+  border-radius: 16rpx;
+  background: #f5f7f6;
+  font-size: 26rpx;
+  color: #1f2937;
+}
+
+.date-sep {
+  color: #9ca3af;
+}
+
+/* 累计用量 */
+.summary {
+  margin-top: 28rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #eef1f0;
+}
+
+.summary-title {
+  font-size: 26rpx;
+  color: #6b7280;
+  margin-bottom: 8rpx;
+}
+
+.summary-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.summary-sub .sub-label {
+  color: #6b7280;
+}
+
+/* 趋势图样式已移除，仅保留今日用量与累计用量两块 */
+
+/* 语言设置 */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.label {
+  font-size: 26rpx;
+  color: #6b7280;
+}
+
+.picker-value {
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  background: #f5f7f6;
+  font-size: 30rpx;
+  color: #1f2937;
+}
+
+/* 个人资料卡片 */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.avatar-btn {
+  flex-shrink: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  line-height: 0;
+  border-radius: 50%;
+}
+
+.avatar-btn::after {
+  border: none;
+}
+
+.avatar {
+  width: 128rpx;
+  height: 128rpx;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #e5e7eb;
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.profile-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.profile-sub {
+  font-size: 24rpx;
+  color: #6b7280;
+  margin-top: 8rpx;
+}
+
+/* 箭头点击区：只让箭头响应进入资料设置，头像点击仅触发 chooseAvatar */
+.profile-arrow-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 24rpx 8rpx 24rpx 24rpx;
+  margin: -24rpx -8rpx -24rpx 0;
+}
+
+.row-label {
+  font-size: 30rpx;
+  color: #1f2937;
 }

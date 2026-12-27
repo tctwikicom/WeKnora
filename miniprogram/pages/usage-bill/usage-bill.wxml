@@ -1,0 +1,26 @@
+<view class="usage-bill-page">
+  <scroll-view class="bill-scroll" scroll-y="{{true}}">
+    <view wx:if="{{loading}}" class="bill-state">…</view>
+    <view wx:elif="{{failed}}" class="bill-state">{{failedText}}</view>
+    <view wx:elif="{{empty}}" class="bill-state">{{emptyText}}</view>
+    <block wx:else>
+      <view
+        class="day-card"
+        wx:for="{{days}}"
+        wx:key="date"
+        data-date="{{item.date}}"
+        bindtap="openDay"
+        hover-class="day-card-hover"
+      >
+        <text class="day-date {{item.isToday ? 'day-date-today' : ''}}">{{item.dateLabel}}</text>
+        <view class="day-right">
+          <text class="day-total">{{item.tokensText}}</text>
+          <text class="day-unit">{{unitLabel}}</text>
+          <cell-arrow class="day-arrow" />
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <privacy-modal id="privacyModal" />
+</view>

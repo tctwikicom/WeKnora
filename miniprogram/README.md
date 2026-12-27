@@ -1,35 +1,76 @@
 # WeKnora Mini Program
 
-This directory contains a WeChat Mini Program plugin for WeKnora. It gives mobile users a lightweight entry point to:
+This directory contains a lightweight WeChat Mini Program client for WeKnora.
 
-- configure a WeKnora API endpoint and tenant API key;
-- switch UI language between Chinese and English;
-- list available knowledge bases;
-- import a URL into a selected knowledge base;
-- ask a selected knowledge base through WeKnora knowledge chat.
+Current first-phase capabilities:
+
+- account login with email/password and JWT refresh;
+- API Key mode for internal debugging;
+- list and select knowledge bases;
+- import a web URL into a knowledge base;
+- streaming knowledge-base chat;
+- retry failed answers;
+- session history and message loading;
+- delete sessions;
+- Chinese/English UI.
 
 ## Getting started
 
 1. Open `miniprogram/` in WeChat DevTools.
-2. Copy `project.private.config.json.example` to `project.private.config.json` and set your real Mini Program AppID. The shared `project.config.json` intentionally does not include an AppID to avoid forcing maintainers into a placeholder project.
-3. Open the **Settings** tab and fill in:
-   - API Base URL, for example `https://weknora.example.com`;
-   - API Key from the WeKnora tenant settings page;
-   - Language (`中文` / `English`, default `中文`).
-4. Open the **Knowledge** tab, refresh knowledge bases, and select the target knowledge base.
-5. Import a URL or switch to **Chat** to ask questions.
+2. Copy `project.private.config.json.example` to `project.private.config.json` and set your real Mini Program AppID.
+3. For local development, open **Settings** and fill in the WeKnora HTTPS API URL.
+4. Sign in with an WeKnora account, or use a tenant API Key for internal debugging.
+5. Open **Knowledge**, select a knowledge base, import a URL, or switch to **Chat**.
+
+## Production configuration
+
+Before release, set the public HTTPS API domain in `utils/config.js`:
+
+```js
+const PRODUCTION_BASE_URL = "https://your-weknora.example.com";
+```
+
+When this value is non-empty, the API URL field in Settings is locked and the Mini Program always uses the production domain.
+
+The WeKnora backend must be reachable over HTTPS on port 443, and the domain must be added to the Mini Program `request` legal domain list in the WeChat MP admin console.
+
+## Authentication
+
+The production flow uses the existing WeKnora authentication API:
+
+- `POST /api/v1/auth/login`
+- `POST /api/v1/auth/refresh`
+
+The access token is stored in `weknora_auth` and sent as:
+
+```http
+Authorization: Bearer <token>
+```
+
+API Key mode remains available for internal testing and sends:
+
+```http
+X-API-Key: <api-key>
+```
+
+For public multi-user release, do not distribute a long-lived tenant API Key. The recommended production architecture is a WeChat login/BFF gateway that exchanges `wx.login()` code for an `openid`, maps it to an WeKnora user, and issues a short-lived JWT.
+
+## Chat and history
+
+- Chat requests use `wx.request` with chunked reception and incrementally parse SSE events.
+- Session history is available from the chat header.
+- Message history is loaded through `GET /api/v1/messages/{sessionId}/load`.
+- Session deletion uses `DELETE /api/v1/sessions/{sessionId}`.
 
 ## Language
 
-- Locale strings live in `utils/i18n.js`.
-- The selected language is stored in local settings as `locale` (`zh` | `en`).
-- Changing language in Settings updates page copy, navigation titles, and tab bar labels immediately.
+Locale strings live in `utils/i18n.js`. The selected language is stored in local settings as `locale` (`zh` | `en`).
 
 ## Local development notes
 
-- WeChat DevTools may block `localhost` requests when URL validation is enabled. For local testing, either disable domain validation in DevTools or expose WeKnora through a HTTPS development domain.
-- In production Mini Programs, add the WeKnora API domain to the Mini Program request domain allowlist.
-- The chat endpoint returns Server-Sent Events. The Mini Program client parses completed SSE text responses and displays accumulated `answer` chunks.
+- WeChat DevTools may block `localhost` requests when URL validation is enabled. Disable domain validation for local debugging or expose WeKnora through an HTTPS development domain.
+- In production, configure the request domain in the WeChat MP admin console.
+- The Mini Program does not yet support Agent selection, file upload, image rendering, Wiki management, or full Agent tool-process display.
 
 ## Test
 

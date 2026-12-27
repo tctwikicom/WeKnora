@@ -1,0 +1,21 @@
+<root-portal wx:if="{{showPrivacy}}">
+  <view class="privacy-mask">
+    <view class="privacy-box" catchtap="noop">
+      <view class="privacy-title">{{privacyTitle}}</view>
+      <view class="privacy-desc">
+        <text>{{privacyDesc}} </text>
+        <text class="privacy-link" bindtap="openPrivacyContract">{{privacyContract}}</text>
+        <text>。</text>
+      </view>
+      <view class="privacy-btn-group">
+        <button class="privacy-btn privacy-btn-disagree" bindtap="onDisagreePrivacy">{{privacyDisagree}}</button>
+        <button
+          id="agree-privacy-btn"
+          class="privacy-btn privacy-btn-agree"
+          open-type="agreePrivacyAuthorization"
+          bindagreeprivacyauthorization="onAgreePrivacy"
+        >{{privacyAgree}}</button>
+      </view>
+    </view>
+  </view>
+</root-portal>

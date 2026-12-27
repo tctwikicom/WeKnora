@@ -56,6 +56,7 @@ import (
 	"github.com/Tencent/WeKnora/internal/application/service/memory"
 	"github.com/Tencent/WeKnora/internal/application/service/retriever"
 	"github.com/Tencent/WeKnora/internal/application/service/sandboxalloc"
+	appwemini "github.com/Tencent/WeKnora/internal/application/service/wemini"
 	"github.com/Tencent/WeKnora/internal/browserskill"
 	"github.com/Tencent/WeKnora/internal/common"
 	"github.com/Tencent/WeKnora/internal/config"
@@ -77,6 +78,7 @@ import (
 	"github.com/Tencent/WeKnora/internal/event"
 	"github.com/Tencent/WeKnora/internal/handler"
 	"github.com/Tencent/WeKnora/internal/handler/session"
+	hwemini "github.com/Tencent/WeKnora/internal/handler/wemini"
 	imPkg "github.com/Tencent/WeKnora/internal/im"
 	"github.com/Tencent/WeKnora/internal/im/dingtalk"
 	"github.com/Tencent/WeKnora/internal/im/feishu"
@@ -197,6 +199,7 @@ func BuildContainer(container *dig.Container) *dig.Container {
 	must(container.Provide(repository.NewAgentPromptRepository))
 	must(container.Provide(repository.NewAgentGrantRepository))
 	must(container.Provide(repository.NewCredentialVaultRepository))
+	must(container.Provide(repository.NewExternalUserProfileRepository))
 	must(container.Provide(repository.NewSessionSecretRepository))
 	must(container.Provide(repository.NewAgentRunSuspensionRepository))
 	must(container.Provide(repository.NewMCPOAuthRepository))
@@ -404,6 +407,8 @@ func BuildContainer(container *dig.Container) *dig.Container {
 	// Expose Gate as MCPApproval interface so AgentService and others can depend on the abstraction.
 	must(container.Provide(func(g *approval.Gate) approval.MCPApproval { return g }))
 	must(container.Provide(credential.NewVault))
+	must(container.Provide(appwemini.NewWechatPhoneClient))
+	must(container.Provide(appwemini.NewProfileService))
 	must(container.Provide(credential.NewHandleStore))
 	must(container.Provide(func(
 		g *approval.Gate, v *credential.Vault, h *credential.HandleStore,
@@ -746,6 +751,7 @@ func BuildContainer(container *dig.Container) *dig.Container {
 			WithGrants(grants).WithSecureForms(secureForms)
 	}))
 	must(container.Provide(handler.NewCredentialVaultHandler))
+	must(container.Provide(hwemini.NewProfileHandler))
 	must(container.Invoke(func(sessions *session.Handler, secrets *service.SessionSecretService) {
 		sessions.SetSessionSecrets(secrets)
 	}))

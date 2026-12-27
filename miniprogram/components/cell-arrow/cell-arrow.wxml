@@ -1,0 +1,4 @@
+<view
+  class="cell-arrow"
+  style="width: {{size}}rpx; height: {{size}}rpx; border-color: {{color}}; border-width: {{stroke}}rpx;"
+></view>

@@ -17,7 +17,7 @@ page {
   border-radius: 24rpx;
   background: #ffffff;
   border: 1rpx solid #e7ebf0;
-  box-shadow: 0 12rpx 36rpx rgba(7, 192, 95, 0.08);
+  box-shadow: 0 12rpx 36rpx rgba(43, 173, 103, 0.1);
 }
 
 .title {
@@ -63,10 +63,12 @@ textarea {
 
 button {
   margin-top: 24rpx;
+  padding: 0 24rpx;
   border-radius: 18rpx;
-  background: #07c05f;
+  background: #2BAD67;
   color: #ffffff;
   font-weight: 700;
+  line-height: 1.4;
 }
 
 button[disabled] {

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "协议",
+  "usingComponents": {
+    "privacy-modal": "/components/privacy-modal/privacy-modal"
+  }
+}
